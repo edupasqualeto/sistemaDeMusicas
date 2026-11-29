@@ -1,6 +1,6 @@
-package Model;
+package model;
 
-public class artista {
+public class artistasModel {
 
     private double idArtista;
     private String nomeArtista;
@@ -11,8 +11,8 @@ public class artista {
     private String cnpj;
     private String razaoSocial;
 
-    public artista(String nomeArtista, String paisOrigem, int tipoArtista,
-                   String cpf, String nomeCivil, String cnpj, String razaoSocial) {
+    public artistasModel(String nomeArtista, String paisOrigem, int tipoArtista,
+                         String cpf, String nomeCivil, String cnpj, String razaoSocial) {
         this.nomeArtista = nomeArtista;
         this.paisOrigem = paisOrigem;
         this.tipoArtista = tipoArtista;

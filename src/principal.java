@@ -1,4 +1,5 @@
-import database.Conexao;
+import database.*;
+import view.*;
 
 import java.sql.Connection;
 import java.sql.SQLException;
@@ -11,32 +12,78 @@ public class principal {
         Conexao c = new Conexao();
         Connection con = c.getConnection();
         int op = 0;
+
         do{
             op = menu();
             try {
                 switch (op) {
                     case 1:
+                        new artistasController().createArtista(con);
                         break;
                     case 2:
+                        new lancamentosController().createLancamento(con);
                         break;
                     case 3:
+                        new plataformaDeStreamingController().createPlataforma(con);
                         break;
                     case 4:
+                        new musicasController().createMusica(con);
                         break;
                     case 5:
+                        new certificacoesController().createCertificacao(con);
+                        break;
+                    case 6:
+                        new artistasController().deleteArtista(con);
+                        break;
+                    case 7:
+                        new lancamentosController().deleteLancamento(con);
+                        break;
+                    case 8:
+                        new plataformaDeStreamingController().deletePlataforma(con);
+                        break;
+                    case 9:
+                        new musicasController().deleteMusica(con);
+                        break;
+                    case 10:
+                        new certificacoesController().deleteCertificacao(con);
+                        break;
+                    case 11:
+                        new artistasController().listArtistas(con);
+                        break;
+                    case 12:
+                        new lancamentosController().listLancamentos(con);
+                        break;
+                    case 14:
+                        new musicasController().listMusicas(con);
+                        break;
+                    case 16:
+                        new plataformaDeStreamingController().listPlataformas(con);
+                        break;
+                    case 17:
+                        new certificacoesController().listCertificacoes(con);
+                        break;
+                    case 13:
+                        new lancamentosController().listLancamentosPorArtista(con);
+                        break;
+                    case 15:
+                        new musicasController().listMusicasPorLancamento(con);
+                        break;
+                    case 18:
+                        new musicasController().listParticipantesMusicasMaisCertificadas(con);
                         break;
                 }
-            }catch(SQLException ex) {
-                //ex.printStackTrace();
-                System.out.println(ex.getMessage());
-                continue;
+            } catch (SQLException ex) {
+                ex.printStackTrace();
+                System.out.println("Erro no banco de dados: " + ex.getMessage());
             }
-        } while(op>0 && op<6);
-        con.close();
+        } while (op > 0 && op < 19);
+
+        c.closeConnection();
+        input.close();
     }
 
     private static int menu() {
-        System.out.println("-------------- Blogmusik ----------------");
+        System.out.println("---------------- Blogmusik ----------------");
         System.out.println("Informe o número da opção que deseja executar:");
         System.out.println("1 - Inserir um novo artista");
         System.out.println("2 - Inserir um novo lançamento");
