@@ -1,0 +1,36 @@
+Artista(#idArtista, nomeArtista, paisOrigem, tipoArtista, [cpf], [nomeCivil], [cnpj], [razaoSocial])
+tipoArtista = 1 eh P. Fisica
+	cpf, nomeCivil != NULL
+	cnpj, razaoSocial = NULL
+tipoArtista = 2 eh P. Juridica
+	cpf, nomeCivil = NULL
+	cnpj, razaoSocial != NULL
+
+Lancamento(#idLancamento, titulo, dataLancamento, genero, capaUrl, tipoLancamento, [tipoAlbum], [conceito], [versao])
+tipoLancamento = 1 eh Album
+	tipoAlbum != NULL
+	conceito, versao = NULL
+tipoLancamento = 2 eh Single
+	conceito != NULL
+	tipoAlbum, versao = NULL
+tipoLancamento = 3 eh EP
+	versao != NULL
+	tipoAlbum, conceito = NULL
+
+Plataforma de Streaming(#idStreaming, nome, siteOficial)
+
+Musica(#isrc, titulo, duracao, idioma, explicito)
+
+Certificacao(#idCertificacao, tipo, entidadeEmissora)
+
+------------------------
+
+Produz(#&idArtista, #&idLancamento)
+
+Disponibiliza(#&idLancamento, #&idStreaming, dataPublicacao, urlAcesso, totalStreams)
+
+Pertence(#&idLancamento, #&isrc, numeroFaixa)
+
+Honraria(#&isrc, #&idCertificacao, dataConquista)
+
+Participacao(#&idArtista, #&isrc, papel)
