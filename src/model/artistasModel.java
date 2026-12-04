@@ -26,6 +26,8 @@ public class artistasModel {
         return idArtista;
     }
 
+    public void setIdArtista(double idArtista) { this.idArtista = idArtista; }
+
     public String getNomeArtista() {
         return nomeArtista;
     }

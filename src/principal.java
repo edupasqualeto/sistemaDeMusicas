@@ -18,34 +18,34 @@ public class principal {
             try {
                 switch (op) {
                     case 1:
-                        new artistasController().createArtista(con);
+                        new artistasController().createArtista(con, input);
                         break;
                     case 2:
-                        new lancamentosController().createLancamento(con);
+                        new lancamentosController().createLancamento(con, input);
                         break;
                     case 3:
-                        new plataformaDeStreamingController().createPlataforma(con);
+                        new plataformaDeStreamingController().createPlataforma(con, input);
                         break;
                     case 4:
-                        new musicasController().createMusica(con);
+                        new musicasController().createMusica(con, input);
                         break;
                     case 5:
-                        new certificacoesController().createCertificacao(con);
+                        new certificacoesController().createCertificacao(con, input);
                         break;
                     case 6:
-                        new artistasController().deleteArtista(con);
+                        new artistasController().deleteArtista(con, input);
                         break;
                     case 7:
-                        new lancamentosController().deleteLancamento(con);
+                        new lancamentosController().deleteLancamento(con, input);
                         break;
                     case 8:
-                        new plataformaDeStreamingController().deletePlataforma(con);
+                        new plataformaDeStreamingController().deletePlataforma(con, input);
                         break;
                     case 9:
-                        new musicasController().deleteMusica(con);
+                        new musicasController().deleteMusica(con, input);
                         break;
                     case 10:
-                        new certificacoesController().deleteCertificacao(con);
+                        new certificacoesController().deleteCertificacao(con, input);
                         break;
                     case 11:
                         new artistasController().listArtistas(con);
@@ -63,13 +63,13 @@ public class principal {
                         new certificacoesController().listCertificacoes(con);
                         break;
                     case 13:
-                        new lancamentosController().listLancamentosPorArtista(con);
+                        new lancamentosController().listLancamentosPorArtista(con, input);
                         break;
                     case 15:
-                        new musicasController().listMusicasPorLancamento(con);
+                        new musicasController().listMusicasPorLancamento(con, input);
                         break;
                     case 18:
-                        new musicasController().listParticipantesMusicasMaisCertificadas(con);
+                        new musicasController().listParticipantesMusicasMaisCertificadas(con, input);
                         break;
                 }
             } catch (SQLException ex) {
